@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "radar-t03"
+version = "0.1.0"
+description = "RADAR test-time EAS trend probe"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2.0",
+  "pytest>=8.3",
+  "ruff>=0.11",
+]
+
+[project.scripts]
+radar-t03 = "radar_t03.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/radar_t03"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
